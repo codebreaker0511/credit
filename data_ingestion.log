@@ -1,0 +1,74 @@
+2025-08-22 18:27:29,871 - INFO - Database tables created successfully
+2025-08-22 18:27:29,871 - INFO - === Starting Enhanced Data Ingestion Pipeline ===
+2025-08-22 18:27:29,871 - INFO - Step 1: Fetching stock data...
+2025-08-22 18:27:29,871 - INFO - Fetching enhanced stock data...
+2025-08-22 18:27:29,871 - INFO - Fetching data for AAPL
+2025-08-22 18:27:29,875 - INFO - Fetching data for TSLA
+2025-08-22 18:27:29,875 - INFO - Fetching data for JNJ
+2025-08-22 18:27:29,875 - INFO - Fetching data for JPM
+2025-08-22 18:27:35,225 - INFO - Successfully processed 502 rows for TSLA
+2025-08-22 18:27:35,230 - INFO - Fetching data for XOM
+2025-08-22 18:27:35,230 - INFO - Successfully processed 502 rows for JPM
+2025-08-22 18:27:35,230 - INFO - Successfully processed 502 rows for AAPL
+2025-08-22 18:27:35,240 - INFO - Fetching data for MSFT
+2025-08-22 18:27:35,242 - INFO - Fetching data for GOOGL
+2025-08-22 18:27:35,249 - INFO - Successfully processed 502 rows for JNJ
+2025-08-22 18:27:35,249 - INFO - Fetching data for AMZN
+2025-08-22 18:27:35,733 - INFO - Successfully processed 502 rows for AMZN
+2025-08-22 18:27:35,733 - INFO - Successfully processed 502 rows for GOOGL
+2025-08-22 18:27:35,798 - INFO - Successfully processed 502 rows for MSFT
+2025-08-22 18:27:35,808 - INFO - Successfully processed 502 rows for XOM
+2025-08-22 18:27:35,817 - INFO - Successfully fetched stock data for 8 tickers
+2025-08-22 18:27:35,817 - INFO - Step 2: Fetching macroeconomic data...
+2025-08-22 18:27:35,817 - INFO - Fetching enhanced macroeconomic data...
+2025-08-22 18:27:42,257 - INFO - Successfully fetched 1490 rows of macro data
+2025-08-22 18:27:42,257 - INFO - Step 3: Fetching news data...
+2025-08-22 18:27:42,257 - INFO - Fetching news data with sentiment analysis...
+2025-08-22 18:27:42,257 - INFO - Fetching news for AAPL
+2025-08-22 18:27:44,566 - INFO - Fetching news for TSLA
+2025-08-22 18:27:46,108 - INFO - Fetching news for JNJ
+2025-08-22 18:27:46,625 - WARNING - Failed to fetch news for JNJ. Status: 400
+2025-08-22 18:27:46,634 - INFO - Fetching news for JPM
+2025-08-22 18:27:49,897 - INFO - Fetching news for XOM
+2025-08-22 18:27:52,474 - INFO - Fetching news for MSFT
+2025-08-22 18:27:54,919 - INFO - Fetching news for GOOGL
+2025-08-22 18:27:56,763 - INFO - Fetching news for AMZN
+2025-08-22 18:27:59,838 - INFO - Successfully fetched 308 news articles with sentiment
+2025-08-22 18:27:59,838 - INFO - Step 4: Fetching financial metrics...
+2025-08-22 18:27:59,838 - INFO - Fetching financial metrics...
+2025-08-22 18:27:59,838 - INFO - Fetching financial metrics for AAPL
+2025-08-22 18:28:02,503 - INFO - Fetching financial metrics for TSLA
+2025-08-22 18:28:03,923 - INFO - Fetching financial metrics for JNJ
+2025-08-22 18:28:05,232 - INFO - Fetching financial metrics for JPM
+2025-08-22 18:28:07,204 - INFO - Fetching financial metrics for XOM
+2025-08-22 18:28:08,739 - INFO - Fetching financial metrics for MSFT
+2025-08-22 18:28:09,967 - INFO - Fetching financial metrics for GOOGL
+2025-08-22 18:28:11,516 - INFO - Fetching financial metrics for AMZN
+2025-08-22 18:28:13,555 - INFO - Successfully fetched financial metrics for 8 companies
+2025-08-22 18:28:13,555 - INFO - Step 5: Saving data to database...
+2025-08-22 18:28:13,674 - INFO - Successfully saved 4016 rows to stock_prices
+2025-08-22 18:28:13,674 - INFO - Data quality for stock_prices:
+2025-08-22 18:28:13,674 - INFO -   - Columns: ['date', 'open', 'high', 'low', 'close', 'volume', 'dividends', 'stock splits', 'returns', 'volatility', 'sma_20', 'sma_50', 'rsi', 'ticker']
+2025-08-22 18:28:13,674 - INFO -   - Missing values: 816
+2025-08-22 18:28:13,674 - INFO -   - Date range: 2023-08-22 00:00:00-04:00 to 2025-08-21 00:00:00-04:00
+2025-08-22 18:28:13,716 - INFO - Successfully saved 1490 rows to macro_data
+2025-08-22 18:28:13,716 - INFO - Data quality for macro_data:
+2025-08-22 18:28:13,718 - INFO -   - Columns: ['date', 'treasury_10y_rate', 'vix_close', 'fed_funds_rate', 'unemployment_rate', 'cpi_all_urban', 'gdp']
+2025-08-22 18:28:13,718 - INFO -   - Missing values: 0
+2025-08-22 18:28:13,718 - INFO -   - Date range: 2020-01-01 00:00:00 to 2025-08-20 00:00:00
+2025-08-22 18:28:13,732 - INFO - Successfully saved 308 rows to news_articles
+2025-08-22 18:28:13,732 - INFO - Data quality for news_articles:
+2025-08-22 18:28:13,732 - INFO -   - Columns: ['ticker', 'published_at', 'title', 'source', 'sentiment_score', 'sentiment_label']
+2025-08-22 18:28:13,732 - INFO -   - Missing values: 0
+2025-08-22 18:28:13,732 - INFO -   - Date range: N/A to N/A
+2025-08-22 18:28:13,766 - INFO - Successfully saved 8 rows to financial_metrics
+2025-08-22 18:28:13,766 - INFO - Data quality for financial_metrics:
+2025-08-22 18:28:13,768 - INFO -   - Columns: ['ticker', 'report_date', 'pe_ratio', 'market_cap', 'debt_to_equity', 'current_ratio', 'revenue', 'net_income', 'total_assets']
+2025-08-22 18:28:13,768 - INFO -   - Missing values: 10
+2025-08-22 18:28:13,768 - INFO -   - Date range: N/A to N/A
+2025-08-22 18:28:13,768 - INFO - === Pipeline Completed Successfully ===
+2025-08-22 18:28:13,768 - INFO - Total execution time: 43.90 seconds
+2025-08-22 18:28:13,768 - INFO - Stock data: 4016 rows
+2025-08-22 18:28:13,768 - INFO - Macro data: 1490 rows
+2025-08-22 18:28:13,768 - INFO - News data: 308 rows
+2025-08-22 18:28:13,768 - INFO - Financial metrics: 8 rows

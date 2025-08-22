@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+scikit-learn
+joblib
+streamlit
+requests
+yfinance
+python-dotenv
+pandas-datareader
+textblob
+numpy
+pandas
